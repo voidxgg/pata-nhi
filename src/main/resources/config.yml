@@ -1,0 +1,28 @@
+# ---- Soulbound config ----
+awaken-delay-seconds: 60        # countdown (after /awaken, or after joining once active) before the Awakening GUI opens
+force-reopen-gui: true          # reopen the GUI if the player closes it without choosing
+custom-sounds: true             # true = play soulbound:* sounds from the resource pack, false = vanilla fallbacks
+affect-all-mobs: true           # abilities damage every mob (passive + hostile). false = players + hostile mobs only
+cooldown-multiplier: 1.0        # global multiplier for normal ability cooldowns
+ultimate-cooldown-multiplier: 1.0
+# Soul tier cooldown multipliers (Tier I, II, III). Mild on purpose so cooldowns stay in the 30s-1:30 / 15-20 min range.
+tier-cooldown-multipliers: [1.0, 0.9, 0.8]
+ultimate-min-seconds: 60        # an ultimate never lasts shorter than this ...
+ultimate-max-seconds: 300       # ... or longer than this (after tier scaling)
+
+hud:
+  soul-bar: true                # small tier + soul badge in front of the ability icons (no boss bar any more)
+
+fragments:
+  same-victim-cooldown-seconds: 300   # anti-farm: killing the same victim again within this time gives no fragment
+  require-victim-power: true          # victim must have an awakened power to drop a fragment / lose soul
+
+sky:
+  enabled: true      # per-player storm while an ultimate is active (the time of day is never changed)
+  rain: true         # per-player storm during ultimates
+  overlay: true      # colour tint of the ultimate (needs the resource pack font)
+  overlay-strength: light   # off | light | medium | strong   (light = barely noticeable)
+
+resource-pack:       # optional: plugin sends the pack to players on join
+  url: ""
+  sha1: ""

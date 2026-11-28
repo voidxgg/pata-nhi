@@ -1,0 +1,21 @@
+name: Soulbound
+version: '1.1.0'
+main: dev.soulbound.Soulbound
+api-version: '1.21'
+description: Soulbound - awakened powers A-Z with soul tiers, ultimates, custom models and VFX.
+author: Claude
+commands:
+  soulbound:
+    description: Soulbound command (admin tools + player keybind / blade list)
+    usage: /soulbound help
+    aliases: [sb]
+  awaken:
+    description: Activate the Soulbound awakening for the whole server (operators only)
+    usage: /awaken [off]
+  powers:
+    description: Show your power and bind your soul relic to a netherite sword
+    usage: /powers [bind]
+permissions:
+  soulbound.admin:
+    description: Access to all /soulbound admin commands and /awaken
+    default: op

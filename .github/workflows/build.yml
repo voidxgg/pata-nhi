@@ -1,0 +1,37 @@
+
+name: Build Soulbound
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build plugin jar
+        working-directory: Soulbound
+        run: mvn -B clean package
+
+      - name: Zip resource pack
+        working-directory: Soulbound
+        run: zip -r Soulbound-ResourcePack.zip resourcepack
+
+      - name: Upload files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Soulbound-Files
+          path: |
+            Soulbound/target/*.jar
+            Soulbound/Soulbound-ResourcePack.zip
